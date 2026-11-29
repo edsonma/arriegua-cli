@@ -1,0 +1,406 @@
+[
+  {
+    "term": "Arre égua",
+    "meaning": "Exclamação de surpresa, admiração ou irritação",
+    "phrases": [
+      "Arre égua, que praia mais linda é essa!",
+      "Arre égua, rapaz, tu não para de me aperrear!",
+      "Arre égua! Que susto tu me deu!"
+    ]
+  },
+  {
+    "term": "Arretado",
+    "meaning": "Excelente, incrível, valente",
+    "phrases": [
+      "Esse caba é arretado demais!",
+      "Que time arretado, viu!",
+      "Fortaleza é uma cidade arretada."
+    ]
+  },
+  {
+    "term": "Aperreado",
+    "meaning": "Estressado, angustiado, preocupado",
+    "phrases": [
+      "Tô aperreado com esse prazo, rapaz.",
+      "Num me aperreia não, que eu já tô aperreado demais.",
+      "Ela ficou toda aperreada com a notícia."
+    ]
+  },
+  {
+    "term": "Vixe",
+    "meaning": "Exclamação de surpresa (eufemismo de Virgem Maria)",
+    "phrases": [
+      "Vixe, que coisa mais estranha!",
+      "Vixe Maria, que susto!",
+      "Vixe, não sabia disso não."
+    ]
+  },
+  {
+    "term": "Cabra-da-peste",
+    "meaning": "Homem valente, corajoso, respeitado",
+    "phrases": [
+      "Esse caba é cabra-da-peste mesmo.",
+      "Meu avô era um cabra-da-peste do sertão.",
+      "Rapaz, tu é cabra-da-peste, viu!"
+    ]
+  },
+  {
+    "term": "Rapaz",
+    "meaning": "Forma genérica de tratamento, equivalente a 'cara' ou 'mano'",
+    "phrases": [
+      "Rapaz, tu acredita nisso?",
+      "Rapaz, que história mais estranha.",
+      "Mas rapaz, que frio danado hoje!"
+    ]
+  },
+  {
+    "term": "Oxente",
+    "meaning": "Exclamação de espanto, admiração ou incredulidade",
+    "phrases": [
+      "Oxente, tu veio de onde?",
+      "Oxente, que história é essa rapaz?",
+      "Oxente! Num acredito nisso não."
+    ]
+  },
+  {
+    "term": "Pitiático",
+    "meaning": "Pessoa frescurenta, que faz drama à toa",
+    "phrases": [
+      "Esse menino é muito pitiático, viu.",
+      "Para de ser pitiático e come logo!",
+      "Que pitiático, rapaz!"
+    ]
+  },
+  {
+    "term": "Sossegar o lesma",
+    "meaning": "Acalmar-se, parar de agir de forma exagerada",
+    "phrases": [
+      "Sossega o lesma, rapaz, que eu já tô resolvendo.",
+      "Num tem que sossegar o lesma não?",
+      "Sosseguei o lesma depois de um café."
+    ]
+  },
+  {
+    "term": "Fulo da vida",
+    "meaning": "Muito bravo, irritado ao extremo",
+    "phrases": [
+      "Ele ficou fulo da vida quando soube.",
+      "Minha mãe tava fula da vida comigo.",
+      "Num me deixa fulo da vida não, rapaz!"
+    ]
+  },
+  {
+    "term": "Bodó",
+    "meaning": "Cheiro ruim, fedor",
+    "phrases": [
+      "Que bodó é esse, rapaz?",
+      "Tá com um bodó danado aqui.",
+      "Essa roupa tá com bodó, vai lavar!"
+    ]
+  },
+  {
+    "term": "Tá bom não",
+    "meaning": "Expressão de discordância ou insatisfação",
+    "phrases": [
+      "Tá bom não, isso aí num tá certo.",
+      "Rapaz, tá bom não essa situação.",
+      "Essa conta tá bom não, viu!"
+    ]
+  },
+  {
+    "term": "Mermo",
+    "meaning": "Mesmo (forma fonética cearense)",
+    "phrases": [
+      "Fui eu mermo que fiz isso.",
+      "Ele é brabo mermo, viu.",
+      "Tá bom mermo, pode deixar."
+    ]
+  },
+  {
+    "term": "Cabaço",
+    "meaning": "Pessoa virgem; também: completamente ingênuo",
+    "phrases": [
+      "Nessa área ele ainda é um cabaço.",
+      "Rapaz, tu é cabaço demais nesse assunto!"
+    ]
+  },
+  {
+    "term": "Enredar",
+    "meaning": "Fofocar, entregar alguém, contar o que não devia",
+    "phrases": [
+      "Quem foi que enredou?",
+      "Num vai enredar não, rapaz.",
+      "Ela sempre enreda tudo pra chefe."
+    ]
+  },
+  {
+    "term": "Abestado",
+    "meaning": "Bobo, idiota, sem juízo",
+    "phrases": [
+      "Para de ser abestado, rapaz!",
+      "Que coisa mais abestada é essa?",
+      "Esse menino é abestado demais."
+    ]
+  },
+  {
+    "term": "Mixuruca",
+    "meaning": "Coisa de pouco valor, insignificante",
+    "phrases": [
+      "Que coisa mixuruca é essa!",
+      "Pagaram uma mixaria mixuruca.",
+      "Num tô aceitando negócio mixuruca não."
+    ]
+  },
+  {
+    "term": "De vera",
+    "meaning": "De verdade, realmente",
+    "phrases": [
+      "Tu gostou de vera?",
+      "Isso aconteceu de vera, rapaz.",
+      "Ele veio de vera dessa vez."
+    ]
+  },
+  {
+    "term": "Avexado",
+    "meaning": "Apressado, agitado sem necessidade",
+    "phrases": [
+      "Por que tu tá tão avexado?",
+      "Num fica avexado não, que tem tempo.",
+      "Ele tava avexado pra sair."
+    ]
+  },
+  {
+    "term": "Pataquada",
+    "meaning": "Besteira, coisa sem sentido, conversa fiada",
+    "phrases": [
+      "Para de falar pataquada, rapaz!",
+      "Que pataquada é essa que tu tá falando?",
+      "Só saiu pataquada naquela reunião."
+    ]
+  },
+  {
+    "term": "Sofrer das pernas",
+    "meaning": "Ter as pernas bambas de tanto trabalhar ou de susto",
+    "phrases": [
+      "Tô sofrendo das pernas de tanto caminhar.",
+      "Fiquei sofrendo das pernas de susto.",
+      "Rapaz, tu vai sofrer das pernas nessa subida!"
+    ]
+  },
+  {
+    "term": "Trem",
+    "meaning": "Coisa (qualquer objeto ou situação)",
+    "phrases": [
+      "Que trem é esse aí?",
+      "Me dá esse trem ali.",
+      "Esse trem num tá funcionando não."
+    ]
+  },
+  {
+    "term": "Caba",
+    "meaning": "Sujeito, homem (também mulher no contexto)",
+    "phrases": [
+      "Esse caba num presta, viu.",
+      "Que caba danado é esse!",
+      "A caba foi embora sem avisar."
+    ]
+  },
+  {
+    "term": "Arriar a massa",
+    "meaning": "Ir ao banheiro, defecar",
+    "phrases": [
+      "Espera aí, preciso arriar a massa.",
+      "Depois do almoço fui arriar a massa.",
+      "Rapaz, preciso arriar a massa urgente!"
+    ]
+  },
+  {
+    "term": "Pelejar",
+    "meaning": "Lutar muito, se esforçar com dificuldade",
+    "phrases": [
+      "Tô peleja desde cedo pra resolver isso.",
+      "Peleja que tu consegue, rapaz!",
+      "A vida aqui é peleja todo dia."
+    ]
+  },
+  {
+    "term": "Enjoado",
+    "meaning": "Chato, que se aborrece à toa, frescurento",
+    "phrases": [
+      "Que menino mais enjoado!",
+      "Para de ser enjoado e come logo.",
+      "Ele é muito enjoado com comida."
+    ]
+  },
+  {
+    "term": "Xereta",
+    "meaning": "Bisbilhoteiro, curioso nos assuntos alheios",
+    "phrases": [
+      "Que xereta, tá de olho em tudo!",
+      "Para de ser xereta, rapaz.",
+      "Essa vizinha é uma xereta do cão."
+    ]
+  },
+  {
+    "term": "Baqueado",
+    "meaning": "Sem energia, abatido, doente",
+    "phrases": [
+      "Tô baqueado hoje, rapaz.",
+      "Ele ficou baqueado depois da viagem.",
+      "Que calor danado, fiquei todo baqueado."
+    ]
+  },
+  {
+    "term": "Num caio não",
+    "meaning": "Não serei enganado, não acredito nisso",
+    "phrases": [
+      "Num caio nessa lorota não.",
+      "Rapaz, num caio não nessa história.",
+      "Pode tentar, mas eu num caio não."
+    ]
+  },
+  {
+    "term": "Lorota",
+    "meaning": "Mentira, história inventada",
+    "phrases": [
+      "Que lorota mais bem contada!",
+      "Para de me contar lorota, rapaz.",
+      "Isso é lorota, num acredito não."
+    ]
+  },
+  {
+    "term": "Pitombeira",
+    "meaning": "Árvore típica do Nordeste; também usado para indicar lugar longe",
+    "phrases": [
+      "Vai morar na pitombeira, rapaz!",
+      "Ficou lá na pitombeira esperando.",
+      "Ele foi buscar isso lá na pitombeira."
+    ]
+  },
+  {
+    "term": "Cajuína",
+    "meaning": "Bebida típica do Ceará feita de caju sem fermentação",
+    "phrases": [
+      "Uma cajuína gelada é a melhor coisa do mundo!",
+      "Rapaz, nada como uma cajuína no calor.",
+      "No Ceará, cajuína é sagrado, viu!"
+    ]
+  },
+  {
+    "term": "Tapioca",
+    "meaning": "Panqueca de goma de mandioca, prato típico cearense",
+    "phrases": [
+      "Vou fazer uma tapioca com queijo e coco.",
+      "No café da manhã cearense, tapioca é rei.",
+      "Rapaz, essa tapioca tá arretada!"
+    ]
+  },
+  {
+    "term": "Mugunzá",
+    "meaning": "Prato de milho com leite, canjica salgada típica do Nordeste",
+    "phrases": [
+      "Minha vó faz o melhor mugunzá do mundo.",
+      "No São João sem mugunzá num é festa, viu.",
+      "Rapaz, esse mugunzá tá de dar água na boca!"
+    ]
+  },
+  {
+    "term": "Panelada",
+    "meaning": "Prato típico de vísceras bovinas, muito popular no interior do Ceará",
+    "phrases": [
+      "Panelada de domingo é tradição sagrada.",
+      "Rapaz, nada cura ressaca como uma boa panelada.",
+      "No interior, panelada é rei."
+    ]
+  },
+  {
+    "term": "Arrochado",
+    "meaning": "Valentão, brigão, que se impõe pela força",
+    "phrases": [
+      "Esse caba é muito arrochado, num é confiável.",
+      "Num fica arrochado não, rapaz.",
+      "O preço tá arrochado demais!"
+    ]
+  },
+  {
+    "term": "Num tem jeito não",
+    "meaning": "Não há solução, é assim mesmo",
+    "phrases": [
+      "Rapaz, num tem jeito não, vai ter que refazer.",
+      "Com esse calor, num tem jeito não.",
+      "Num tem jeito não, esse negócio num funciona."
+    ]
+  },
+  {
+    "term": "Só o mi",
+    "meaning": "Muito bom, excelente, o máximo",
+    "phrases": [
+      "Esse código ficou só o mi!",
+      "A festa foi só o mi, rapaz.",
+      "Comida da minha mãe é só o mi."
+    ]
+  },
+  {
+    "term": "Seco",
+    "meaning": "Muito querido, encantado por alguém ou algo",
+    "phrases": [
+      "Tô seco por uma cajuína gelada agora.",
+      "Ele é seco pela praia de Jericoacoara.",
+      "Rapaz, tô seco por um descanso."
+    ]
+  },
+  {
+    "term": "Tiririca",
+    "meaning": "Muito bravo, irado, furioso",
+    "phrases": [
+      "Minha mãe ficou tiririca quando soube.",
+      "Ele tava tiririca de raiva, viu.",
+      "Num me deixa tiririca não, rapaz!"
+    ]
+  },
+  {
+    "term": "Matuto",
+    "meaning": "Pessoa do interior, do sertão; às vezes: ingênuo, caipira",
+    "phrases": [
+      "Sou matuto com muito orgulho, viu!",
+      "Num fica de matuto não que eu tô vendo.",
+      "Esse caba chegou da roça, é matuto mermo."
+    ]
+  },
+  {
+    "term": "Xexelento",
+    "meaning": "Desleixado, sujo, mal-cuidado",
+    "phrases": [
+      "Que roupa xexelenta é essa, rapaz!",
+      "Para de ser xexelento e se arruma.",
+      "Esse lugar tá xexelento demais."
+    ]
+  },
+  {
+    "term": "Arriba Ceará",
+    "meaning": "Grito de orgulho pelo estado do Ceará",
+    "phrases": [
+      "Arriba Ceará, terra da luz!",
+      "Rapaz, arriba Ceará sempre!",
+      "Num tem terra melhor. Arriba Ceará!"
+    ]
+  },
+  {
+    "term": "Terra da Luz",
+    "meaning": "Apelido do Ceará, primeiro estado a abolir a escravidão no Brasil",
+    "phrases": [
+      "Bem-vindo à Terra da Luz, viu!",
+      "O Ceará é a Terra da Luz com muito orgulho.",
+      "Rapaz, nascido na Terra da Luz é diferenciado."
+    ]
+  },
+  {
+    "term": "Bodoque",
+    "meaning": "Estilingue; também: pessoa pequena e atrevida",
+    "phrases": [
+      "Esse menino é um bodoque, viu!",
+      "Chega de bodoque, rapaz, para de me aperrear.",
+      "Usava bodoque quando era criança no sertão."
+    ]
+  }
+]
