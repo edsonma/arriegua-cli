@@ -1,0 +1,29 @@
+# Go build artifacts
+arriegua
+*.exe
+*.test
+*.out
+vendor/
+
+# Web build output
+web/dist/
+web/node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Env files — NEVER commit secrets
+.env
+.env.*
+!.env.example
+
+# Railway local dev
+.railway/
