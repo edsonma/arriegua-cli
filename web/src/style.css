@@ -59,9 +59,12 @@ body {
 .flags {
   flex: none;
   margin-left: auto;
-  height: clamp(6rem, 15vw, 10rem);
+  height: clamp(5rem, 13vw, 9rem);
   width: auto;
-  aspect-ratio: 340 / 205;
+  aspect-ratio: 1200 / 668;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(13, 43, 26, 0.18);
 }
 
 .lede {
@@ -228,10 +231,10 @@ body {
   font-size: 1rem;
 }
 
-/* column widths follow each drawing's aspect ratio, so all three come out the same height */
+/* Dragão do Mar is a wide banner on top; Jericoacoara + Cajuína share the row below */
 .panels {
   display: grid;
-  grid-template-columns: 400fr 560fr 300fr;
+  grid-template-columns: 1fr 1fr;
   gap: 1rem;
   align-items: start;
 }
@@ -240,12 +243,17 @@ body {
   margin: 0;
 }
 
-.panel svg {
+.panel-wide {
+  grid-column: 1 / -1;
+  order: -1;
+}
+
+.panel img {
   display: block;
   width: 100%;
   height: auto;
   border: 3px solid var(--anil);
-  border-radius: 6px;
+  border-radius: 12px;
   background: var(--anil);
 }
 
@@ -258,16 +266,6 @@ body {
 .panel strong {
   display: block;
   font-size: 0.95rem;
-}
-
-@media (max-width: 56rem) {
-  .panels {
-    grid-template-columns: 1fr 1fr;
-  }
-  .panel-wide {
-    grid-column: 1 / -1;
-    order: -1;
-  }
 }
 
 @media (max-width: 36rem) {
