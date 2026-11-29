@@ -1,0 +1,318 @@
+:root {
+  --fachada: #d4edda; /* verde clarinho do céu do Ceará ao amanhecer */
+  --anil: #0d2b1a;
+  --azulejo: #006633;
+  --cal: #f0faf4;
+  --dende: #00a050; /* verde-cearense, cor da gíria */
+
+  --display: 'Bagel Fat One', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --mono: 'Spline Sans Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--fachada);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--anil);
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.page {
+  width: min(100%, 64rem);
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ---- header ---- */
+
+.head h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(4.5rem, 17vw, 10rem);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+}
+
+/* title on the left, flags pushed to the right edge; on narrow screens the flags wrap under the title, still right-aligned */
+.brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem clamp(1rem, 3.5vw, 2.5rem);
+}
+
+.flags {
+  flex: none;
+  margin-left: auto;
+  height: clamp(6rem, 15vw, 10rem);
+  width: auto;
+  aspect-ratio: 340 / 205;
+}
+
+.lede {
+  margin: 0.9rem 0 0;
+  max-width: 34rem;
+  font-size: clamp(1rem, 2.4vw, 1.15rem);
+  font-weight: 700;
+}
+
+/* ---- controls ---- */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.segmented {
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--anil);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.segmented legend {
+  /* visible to assistive tech, shown as a caption through aria only */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.segmented label {
+  position: relative;
+  cursor: pointer;
+}
+
+.segmented label + label {
+  border-left: 2px solid var(--anil);
+}
+
+.segmented input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segmented span {
+  display: block;
+  padding: 0.45rem 0.9rem;
+  font-weight: 700;
+}
+
+.segmented input:checked + span {
+  background: var(--anil);
+  color: var(--fachada);
+}
+
+.segmented label:has(input:focus-visible) {
+  outline: 3px solid var(--azulejo);
+  outline-offset: -3px;
+  z-index: 1;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.check input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--anil);
+}
+
+.check input:focus-visible {
+  outline: 3px solid var(--azulejo);
+  outline-offset: 2px;
+}
+
+/* ---- terminal, framed like renda cearense ---- */
+
+.frame {
+  padding: 14px;
+  border-radius: 10px;
+  background-color: var(--azulejo);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23006633'/%3E%3Cg fill='none' stroke='%23f0faf4' stroke-width='1.6'%3E%3Cpath d='M20 4L36 20 20 36 4 20Z'/%3E%3Ccircle cx='20' cy='20' r='6'/%3E%3C/g%3E%3Cg fill='%23f0faf4'%3E%3Ccircle cx='20' cy='20' r='2'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='40' cy='0' r='3'/%3E%3Ccircle cx='0' cy='40' r='3'/%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  box-shadow: 0 0 0 3px var(--anil);
+}
+
+.terminal {
+  height: clamp(22rem, 62vh, 40rem);
+  padding: 12px 6px 6px 12px;
+  border-radius: 4px;
+  background: var(--anil);
+  overflow: hidden;
+}
+
+.terminal:focus-within {
+  outline: 3px solid var(--dende);
+  outline-offset: 0;
+}
+
+.terminal .xterm-viewport {
+  background-color: transparent !important;
+}
+
+.nojs {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--anil);
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+/* ---- suggestions ---- */
+
+.try h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chips button {
+  padding: 0.4rem 0.8rem;
+  border: 2px solid var(--anil);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--anil);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chips button:hover {
+  background: var(--anil);
+  color: var(--fachada);
+}
+
+.chips button:focus-visible {
+  outline: 3px solid var(--azulejo);
+  outline-offset: 2px;
+}
+
+/* ---- illustrations ---- */
+
+.places h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+}
+
+/* column widths follow each drawing's aspect ratio, so all three come out the same height */
+.panels {
+  display: grid;
+  grid-template-columns: 400fr 560fr 300fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.panel {
+  margin: 0;
+}
+
+.panel svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 3px solid var(--anil);
+  border-radius: 6px;
+  background: var(--anil);
+}
+
+.panel figcaption {
+  margin-top: 0.55rem;
+  font-size: 0.85rem;
+  max-width: 44ch;
+}
+
+.panel strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 56rem) {
+  .panels {
+    grid-template-columns: 1fr 1fr;
+  }
+  .panel-wide {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+}
+
+@media (max-width: 36rem) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- footer: two lines on desktop (the second one wraps on narrow screens) ---- */
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--anil);
+}
+
+.foot p {
+  margin: 0;
+}
+
+.foot .credit {
+  font-size: 0.95rem;
+}
+
+.foot .legal {
+  font-size: 0.8rem;
+}
+
+.foot a {
+  color: inherit;
+  font-weight: 700;
+}
+
+.foot a:focus-visible {
+  outline: 3px solid var(--azulejo);
+  outline-offset: 2px;
+}
+
+@media (max-width: 40rem) {
+  .terminal {
+    height: 60vh;
+  }
+  .segmented span {
+    padding: 0.45rem 0.65rem;
+  }
+}
