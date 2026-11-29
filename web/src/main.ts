@@ -1,23 +1,66 @@
+import '@fontsource/bagel-fat-one/latin-400.css'
+import '@fontsource/spline-sans-mono/latin-400.css'
+import '@fontsource/spline-sans-mono/latin-700.css'
+import '@xterm/xterm/css/xterm.css'
+import './style.css'
+
 import { Terminal } from '@xterm/xterm'
 import { FitAddon } from '@xterm/addon-fit'
-import { WebLinksAddon } from '@xterm/addon-web-links'
-import { Shell } from './shell'
+import { Unicode11Addon } from '@xterm/addon-unicode11'
+
 import { LineEditor } from './editor'
+import { Shell } from './shell'
 
 const HISTORY_KEY = 'arriegua:history'
 
-export async function start() {
-  const container = document.getElementById('terminal')!
+const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 
+function loadHistory(): string[] {
+  try {
+    const raw = localStorage.getItem(HISTORY_KEY)
+    const parsed: unknown = raw ? JSON.parse(raw) : []
+    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string').slice(-200) : []
+  } catch {
+    return [] // storage can be blocked (private mode, sandboxed iframes)
+  }
+}
+
+function saveHistory(h: string[]): void {
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(h.slice(-200)))
+  } catch {
+    /* ignore */
+  }
+}
+
+export async function start() {
+  const host = document.getElementById('terminal') as HTMLElement
+  const meaning = document.getElementById('meaning-toggle') as HTMLInputElement | null
+  const modeInputs = [...document.querySelectorAll<HTMLInputElement>('input[name="mode"]')]
+
+  // Wait for the webfont so xterm measures the real character cell, not the fallback's.
+  await Promise.race([
+    Promise.all([
+      document.fonts.load('400 14px "Spline Sans Mono"'),
+      document.fonts.load('700 14px "Spline Sans Mono"'),
+    ]),
+    delay(1500),
+  ])
+
+  const small = window.matchMedia('(max-width: 40rem)').matches
   const term = new Terminal({
+    fontFamily: '"Spline Sans Mono", ui-monospace, Menlo, Consolas, monospace',
+    fontSize: small ? 13 : 15,
+    lineHeight: 1.25,
     cursorBlink: true,
-    fontSize: 14,
-    fontFamily: '"Cascadia Code", "Fira Code", "JetBrains Mono", "Courier New", monospace',
+    scrollback: 2000,
+    allowProposedApi: true,
     theme: {
       background: '#0d1117',
       foreground: '#c9d1d9',
-      cursor: '#58a6ff',
-      selectionBackground: '#264f78',
+      cursor: '#00a050',
+      cursorAccent: '#0d1117',
+      selectionBackground: 'rgba(201, 209, 217, 0.3)',
       black: '#0d1117',
       red: '#ff7b72',
       green: '#3fb950',
@@ -36,67 +79,65 @@ export async function start() {
       brightWhite: '#f0f6fc',
     },
   })
-
-  const fitAddon = new FitAddon()
-  term.loadAddon(fitAddon)
-  term.loadAddon(new WebLinksAddon())
-  term.open(container)
-  fitAddon.fit()
+  const fit = new FitAddon()
+  term.loadAddon(fit)
+  term.loadAddon(new Unicode11Addon())
+  term.unicode.activeVersion = '11'
+  term.open(host)
+  fit.fit()
 
   const shell = new Shell()
-  shell.setColumns(term.cols)
+  shell.history = loadHistory()
 
-  // ── restore history ──────────────────────────────────────────────────────
-  try {
-    const saved = JSON.parse(localStorage.getItem(HISTORY_KEY) ?? '[]')
-    if (Array.isArray(saved)) shell.settings // history is seeded in Shell constructor
-    const h = shell['state' as never] as never
-    void h // just reference
-  } catch {}
+  const syncControls = () => {
+    for (const r of modeInputs) r.checked = r.value === shell.settings.mode
+    if (meaning) meaning.checked = shell.settings.meaning
+  }
+  shell.onSettings = syncControls
+  syncControls()
 
-  // ── welcome banner ───────────────────────────────────────────────────────
+  const editor = new LineEditor(term, shell, {
+    onHistory: saveHistory,
+    onClear: () => term.write('\x1b[H\x1b[2J\x1b[3J'),
+  })
+
   term.writeln('\x1b[1;38;2;0;160;80m🌵 arriegua\x1b[0m  bash com gíria do Ceará, arre égua!')
-  term.writeln('\x1b[2mDigite um comando e aperte Enter. Tente \x1b[0m\x1b[1mls\x1b[0m\x1b[2m, \x1b[0m\x1b[1mgiria\x1b[0m\x1b[2m ou \x1b[0m\x1b[1mhelp\x1b[0m\x1b[2m. Vixe, bora codar, rapaz!\x1b[0m')
+  term.writeln('Digite um comando e aperte Enter. Tente \x1b[1mls\x1b[0m, \x1b[1mgiria\x1b[0m ou \x1b[1mhelp\x1b[0m. Vixe, bora codar, rapaz!')
   term.writeln('')
+  editor.start()
 
-  // ── line editor ──────────────────────────────────────────────────────────
-  const getHistory = () => (shell as never as { state: { history: string[] } }).state.history
+  term.onData((d) => editor.feed(d))
+  term.onResize(() => editor.resize())
+  new ResizeObserver(() => fit.fit()).observe(host)
 
-  const editor = new LineEditor({
-    write: (s) => term.write(s),
-    cols: () => term.cols,
-    prompt: () => shell.prompt(),
-    history: () => getHistory(),
-    complete: (partial) => shell.complete(partial),
-    onSubmit: (line) => {
-      const out = shell.run(line, term.cols)
-      if (out) term.write(out)
-      try {
-        localStorage.setItem(HISTORY_KEY, JSON.stringify(getHistory().slice(-500)))
-      } catch {}
-    },
+  // The inline <script> in index.html dispatches a command for the mode radios and
+  // the "meaning" toggle; type it into the terminal so the visitor sees it run.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  let typing = false
+  const runLine = async (cmd: string) => {
+    if (!cmd || typing) return
+    typing = true
+    editor.feed('\x05\x15') // end of line, then kill everything before the cursor
+    for (const ch of cmd) {
+      editor.feed(ch)
+      if (!reduceMotion) await delay(24)
+    }
+    editor.feed('\r')
+    typing = false
+    term.focus()
+  }
+
+  document.addEventListener('arriegua:cmd', (e) => {
+    void runLine((e as CustomEvent<string>).detail)
   })
 
-  term.onData((data) => editor.feed(data))
-
-  // ── resize ───────────────────────────────────────────────────────────────
-  const ro = new ResizeObserver(() => {
-    fitAddon.fit()
-    shell.setColumns(term.cols)
-    editor.resize()
-  })
-  ro.observe(container)
-
-  // ── chip buttons ─────────────────────────────────────────────────────────
-  document.querySelectorAll<HTMLButtonElement>('[data-cmd]').forEach((btn) => {
+  // Suggestion chips type the command out so the visitor sees what is happening.
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('.chips button')) {
     btn.addEventListener('click', () => {
-      const cmd = btn.dataset['cmd'] ?? ''
-      editor.setLine(cmd)
-      editor.submit()
-      term.focus()
+      void runLine(btn.dataset.cmd ?? '')
     })
-  })
+  }
 
-  editor.showPrompt()
   term.focus()
+  return { term, shell, editor }
 }
