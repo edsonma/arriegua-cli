@@ -1,0 +1,20 @@
+# Don't copy these into the Docker build context
+arriegua
+*.exe
+*.test
+
+web/node_modules/
+web/dist/
+
+.git/
+.gitignore
+.dockerignore
+
+*.md
+Makefile
+
+.env
+.env.*
+
+.vscode/
+.idea/

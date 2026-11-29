@@ -1,0 +1,27 @@
+:{$PORT:8080} {
+	root * /srv/arriegua
+	file_server
+
+	# SPA fallback: serve index.html for all unknown paths
+	try_files {path} /index.html
+
+	# Cache static assets aggressively (hashed filenames from Vite)
+	@assets {
+		path /assets/*
+	}
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	# Short cache for HTML
+	@html {
+		path *.html
+		path /
+	}
+	header @html Cache-Control "public, max-age=300"
+
+	encode gzip
+
+	log {
+		output stdout
+		format json
+	}
+}
